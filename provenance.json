@@ -1,0 +1,866 @@
+{
+  "simulator_snapshot": "1e083cf38f7d3a7a47f27ed8c57951b1a0abbeb5",
+  "campaigns": {
+    "benchmark": {
+      "records": 36,
+      "geometries": [
+        "figure_eight_depth",
+        "square",
+        "circle"
+      ],
+      "seed": 42,
+      "duration_s": 400.0,
+      "controllers": [
+        "PPO",
+        "NMPC",
+        "PID",
+        "SMC"
+      ],
+      "representative_sea": "walker_w1",
+      "representative_selection": "Lowest PPO mean full-horizon position RMSE across selected geometries; descriptive, retrospective selection.",
+      "statistical_scope": "One realization per condition; summary SD is across geometries. Temporal curves pooled across conditions are not independent-seed uncertainty.",
+      "energy": "Estimated electrical energy by interpolation of the archived T200 performance curve; not measured consumption.",
+      "timing": "Concurrent workers; process CPU times are execution-dependent; NMPC eight uses archived measurements.",
+      "training_status": "exposure_completed",
+      "recorded_commit": "1b6103f7e6d1d685a8d4e6c66b519483b6cd6b31",
+      "recorded_versions": {
+        "numpy": "2.2.6",
+        "scipy": "1.15.3",
+        "matplotlib": "3.10.9",
+        "gymnasium": "1.2.3",
+        "stable-baselines3": "2.8.0",
+        "torch": "2.11.0"
+      }
+    },
+    "wave-seeds": {
+      "model_sha256": {
+        "model_path": "91095d130fb4aec9a6a427541a610bd399097c5c0eaa931b23bb8510f8ae5c7c",
+        "vecnormalize_path": "ce27deb7bc14838de2c8fa650cd940e1b7ebffb047c3c7f733612d2e3d5132c0"
+      },
+      "sea": "W2",
+      "seeds": [
+        3000000000,
+        3000000001,
+        3000000002,
+        3000000003,
+        3000000004,
+        3000000005,
+        3000000006,
+        3000000007,
+        3000000008,
+        3000000009,
+        3000000010,
+        3000000011,
+        3000000012,
+        3000000013,
+        3000000014,
+        3000000015,
+        3000000016,
+        3000000017,
+        3000000018,
+        3000000019
+      ],
+      "seed_overlap_with_archived_assessments": false,
+      "checked_assessment_seed_count": 11952,
+      "records": 60,
+      "steps_per_episode": 4000,
+      "training_seed": 42,
+      "scope": "Fixed final source PPO and frozen normalizer; wave realizations vary. Three 4x paths, W2 only. Full 400 s metrics; population SD across 20 environmental seeds, not across independent training runs. Records excluded from controller-comparison metrics.",
+      "recorded_commit": "1b6103f7e6d1d685a8d4e6c66b519483b6cd6b31",
+      "recorded_versions": {
+        "numpy": "2.2.6",
+        "scipy": "1.15.3",
+        "matplotlib": "3.10.9",
+        "gymnasium": "1.2.3",
+        "stable-baselines3": "2.8.0",
+        "torch": "2.11.0"
+      }
+    }
+  },
+  "csv_conversions": [
+    {
+      "file": "outputs/benchmark/records/walker_w1/ppo_figure_eight_depth.npz",
+      "source": "artifacts/evaluation/article_scale4_four_controllers/benchmark/data/walker_w1/ppo_figure_eight_depth.csv",
+      "source_sha256": "b6141e8a6cf36283912a1cde8c678c9215af68330d2f585a7792e881b6ea9961",
+      "rows": 4000,
+      "columns": 51,
+      "sha256": "98ba431f05d61d21002bca578945cac85d29bcd7bf677fd79b9da5d2c0b04b58"
+    },
+    {
+      "file": "outputs/benchmark/records/walker_w1/nmpc_figure_eight_depth.npz",
+      "source": "artifacts/evaluation/article_scale4_four_controllers/benchmark/data/walker_w1/nmpc_figure_eight_depth.csv",
+      "source_sha256": "62fd929756432fe41428d3636c7947bd6ad3c9ae1523baee53f817cbf5acc5e5",
+      "rows": 4000,
+      "columns": 51,
+      "sha256": "8de43ac5024e8c94b1bb647a24174cf0a505243efbf3dc94cc0f5eec5484f3a7"
+    },
+    {
+      "file": "outputs/benchmark/records/walker_w1/pid_figure_eight_depth.npz",
+      "source": "artifacts/evaluation/article_scale4_four_controllers/benchmark/data/walker_w1/pid_figure_eight_depth.csv",
+      "source_sha256": "3468ac4ce5a33d3060a74ed489610da0387c6f407777c2b3dbd41565fd3ca94c",
+      "rows": 4000,
+      "columns": 51,
+      "sha256": "96747f0b16b68f546169bc75acd0122e647ec648a9d6a9fc540db1d4d96c96f8"
+    },
+    {
+      "file": "outputs/benchmark/records/walker_w1/smc_figure_eight_depth.npz",
+      "source": "artifacts/evaluation/article_scale4_four_controllers/benchmark/data/walker_w1/smc_figure_eight_depth.csv",
+      "source_sha256": "d73fa1170138ad435bff087faacda451526c4fc77728c1ed3d22c13ed52acac2",
+      "rows": 4000,
+      "columns": 51,
+      "sha256": "717d3db190ecc7a576289618c35b267aee4d0e47accfd160994a56683d37506a"
+    },
+    {
+      "file": "outputs/benchmark/records/walker_w1/ppo_square.npz",
+      "source": "artifacts/evaluation/article_scale4_four_controllers/benchmark/data/walker_w1/ppo_square.csv",
+      "source_sha256": "1f0e5b07ab350f22fb374284c3c0407184fd05f4be6ed956ad661bea9a06fa35",
+      "rows": 4000,
+      "columns": 51,
+      "sha256": "b0d553f811eefd2baa5f9bca76dc8da37f97a12b5402827f0cb424676274e064"
+    },
+    {
+      "file": "outputs/benchmark/records/walker_w1/nmpc_square.npz",
+      "source": "artifacts/evaluation/article_scale4_four_controllers/benchmark/data/walker_w1/nmpc_square.csv",
+      "source_sha256": "91c72cd3980c03c3df388c63df4f18cb69bf3420316130e5660a6f1f66ec5e84",
+      "rows": 4000,
+      "columns": 51,
+      "sha256": "da564f0428cafe6addf0491f8d03dbba0ca8270e907188bcf7c2a5cea9acc1fe"
+    },
+    {
+      "file": "outputs/benchmark/records/walker_w1/pid_square.npz",
+      "source": "artifacts/evaluation/article_scale4_four_controllers/benchmark/data/walker_w1/pid_square.csv",
+      "source_sha256": "3d263f54ecac4423d11b04c0ebfb57a7cb875c06394fa8a7a939b42b6bd23f22",
+      "rows": 4000,
+      "columns": 51,
+      "sha256": "c1fe9a8b5979237d73f1ec66c385f3dc136f296e8447b645cc0382aa8bd63d5f"
+    },
+    {
+      "file": "outputs/benchmark/records/walker_w1/smc_square.npz",
+      "source": "artifacts/evaluation/article_scale4_four_controllers/benchmark/data/walker_w1/smc_square.csv",
+      "source_sha256": "9de4142a0edbc2ea1583f66d55543fa938228710683b2ffd41a028eda9892754",
+      "rows": 4000,
+      "columns": 51,
+      "sha256": "68986fb16793a4c9867211feaa5e11013805211131e7e80d1f7e41f43fb087a3"
+    },
+    {
+      "file": "outputs/benchmark/records/walker_w1/ppo_circle.npz",
+      "source": "artifacts/evaluation/article_scale4_four_controllers/benchmark/data/walker_w1/ppo_circle.csv",
+      "source_sha256": "0e24b4021faf16f25488861b96c5dd6da436241f13132ada5829b3070c627943",
+      "rows": 4000,
+      "columns": 51,
+      "sha256": "1586345ab9b124ac16b199feb64cad14acc9587b047943051d66ae6f69deab28"
+    },
+    {
+      "file": "outputs/benchmark/records/walker_w1/nmpc_circle.npz",
+      "source": "artifacts/evaluation/article_scale4_four_controllers/benchmark/data/walker_w1/nmpc_circle.csv",
+      "source_sha256": "c222362716bb548c402d2f1b83007f7fe22b8ce8c8633cc67a974a467e6b3cdd",
+      "rows": 4000,
+      "columns": 51,
+      "sha256": "e79c1469d17eb28553babd0c78b9bd6a02c18d7a5e5a87754082dcf6406b7d71"
+    },
+    {
+      "file": "outputs/benchmark/records/walker_w1/pid_circle.npz",
+      "source": "artifacts/evaluation/article_scale4_four_controllers/benchmark/data/walker_w1/pid_circle.csv",
+      "source_sha256": "219bc2a05c8a4074187f63dc6cfacef6bb8171d304bf3c138859582988a47a31",
+      "rows": 4000,
+      "columns": 51,
+      "sha256": "94f2f9a98caa3ebc6d78a0b34d9dd518a5141efb8951aaa765fdb84cb4ba8f5e"
+    },
+    {
+      "file": "outputs/benchmark/records/walker_w1/smc_circle.npz",
+      "source": "artifacts/evaluation/article_scale4_four_controllers/benchmark/data/walker_w1/smc_circle.csv",
+      "source_sha256": "00227cb619d61254c741f0207f4e4711eeee042e8306b81a7ab6782d15a58c7a",
+      "rows": 4000,
+      "columns": 51,
+      "sha256": "7f096d60467aefcd516a1e0ce042d3d978934dfa7c9e119d2dab10a9d5b5f476"
+    },
+    {
+      "file": "outputs/benchmark/records/walker_w2/ppo_figure_eight_depth.npz",
+      "source": "artifacts/evaluation/article_scale4_four_controllers/benchmark/data/walker_w2/ppo_figure_eight_depth.csv",
+      "source_sha256": "674ae414238861f6d08b6d89ada44a09b895153b2dc965fff83302d85d20411d",
+      "rows": 4000,
+      "columns": 51,
+      "sha256": "3081e58bb037f30badc7ecb2a3ecc390301dcdf3efe505e0f50499c594889a01"
+    },
+    {
+      "file": "outputs/benchmark/records/walker_w2/nmpc_figure_eight_depth.npz",
+      "source": "artifacts/evaluation/article_scale4_four_controllers/benchmark/data/walker_w2/nmpc_figure_eight_depth.csv",
+      "source_sha256": "30bd73faac0c4354d7350dcf9edbd611ff3a5f9efc832d87cc8cdf4f806f40d1",
+      "rows": 4000,
+      "columns": 51,
+      "sha256": "1e13438c56ec2f311869a30647943e1aa012469c12260d1ffd2ac2eef827e005"
+    },
+    {
+      "file": "outputs/benchmark/records/walker_w2/pid_figure_eight_depth.npz",
+      "source": "artifacts/evaluation/article_scale4_four_controllers/benchmark/data/walker_w2/pid_figure_eight_depth.csv",
+      "source_sha256": "7df45dcebba6cbdd28543c5574aeea172982a8dc42b672ea5d8b1fedb3ee2417",
+      "rows": 4000,
+      "columns": 51,
+      "sha256": "173e9b2d1b6bdb40f0cc9ba5c65f0cb16225705ffdec2e131210c03daea0b272"
+    },
+    {
+      "file": "outputs/benchmark/records/walker_w2/smc_figure_eight_depth.npz",
+      "source": "artifacts/evaluation/article_scale4_four_controllers/benchmark/data/walker_w2/smc_figure_eight_depth.csv",
+      "source_sha256": "7ed7c898e684ec229b0f7329ef1fb7226ece929c5da608dc852318b0c8e84dde",
+      "rows": 4000,
+      "columns": 51,
+      "sha256": "73f7822efb78a21cd2d840e5f02dc0d1ee6230e7f25a460c1e7b4005eff1bd00"
+    },
+    {
+      "file": "outputs/benchmark/records/walker_w2/ppo_square.npz",
+      "source": "artifacts/evaluation/article_scale4_four_controllers/benchmark/data/walker_w2/ppo_square.csv",
+      "source_sha256": "759f5d997899058adadfecde3c7e2dad84c64622c96b7870029f38181650ed5f",
+      "rows": 4000,
+      "columns": 51,
+      "sha256": "16de5c168507e069af15053e15825ba17cc92852aebe8def915f72b521430657"
+    },
+    {
+      "file": "outputs/benchmark/records/walker_w2/nmpc_square.npz",
+      "source": "artifacts/evaluation/article_scale4_four_controllers/benchmark/data/walker_w2/nmpc_square.csv",
+      "source_sha256": "9830584180d1e0b63d99828e4519caad56d8afab86b5797cb68fd318f437cb5c",
+      "rows": 4000,
+      "columns": 51,
+      "sha256": "4fab2987eb560a66eeabc77ccab4ddf8ae9fb0661322d12578adcd671fc636c9"
+    },
+    {
+      "file": "outputs/benchmark/records/walker_w2/pid_square.npz",
+      "source": "artifacts/evaluation/article_scale4_four_controllers/benchmark/data/walker_w2/pid_square.csv",
+      "source_sha256": "1951044de6fc6f85a020be71ab296c4fbb24ffe4380045b757b7c2dd0f877e6c",
+      "rows": 4000,
+      "columns": 51,
+      "sha256": "c3d705aa9f03dae7ce072a16cf6df30f22f72eaaa4740d9539793ae602ceaf5d"
+    },
+    {
+      "file": "outputs/benchmark/records/walker_w2/smc_square.npz",
+      "source": "artifacts/evaluation/article_scale4_four_controllers/benchmark/data/walker_w2/smc_square.csv",
+      "source_sha256": "81b2f92bf8e2c828c946ab6f7c22e28f56902df284099c037ae361bce4462388",
+      "rows": 4000,
+      "columns": 51,
+      "sha256": "dc921613d9d6741fdb99e6881334061c58ab32511335978b41f88d6b3801ed86"
+    },
+    {
+      "file": "outputs/benchmark/records/walker_w2/ppo_circle.npz",
+      "source": "artifacts/evaluation/article_scale4_four_controllers/benchmark/data/walker_w2/ppo_circle.csv",
+      "source_sha256": "6041c19f31ae57dd050bf7425fc612ebc522808c314396b434cbff82a492a09d",
+      "rows": 4000,
+      "columns": 51,
+      "sha256": "ae9a7015accbb9cbc5ef06b2878741c32d058d5ddbc0562e7c1d18d2b85cbef1"
+    },
+    {
+      "file": "outputs/benchmark/records/walker_w2/nmpc_circle.npz",
+      "source": "artifacts/evaluation/article_scale4_four_controllers/benchmark/data/walker_w2/nmpc_circle.csv",
+      "source_sha256": "4262c4a74403dec4a4a3e2b65c59406b78fbe86e6264f857e1b74cc36f361793",
+      "rows": 4000,
+      "columns": 51,
+      "sha256": "7fc3b83e67f35bb2eee78782566e108c5670565f2e9e47a3461e401852f501d3"
+    },
+    {
+      "file": "outputs/benchmark/records/walker_w2/pid_circle.npz",
+      "source": "artifacts/evaluation/article_scale4_four_controllers/benchmark/data/walker_w2/pid_circle.csv",
+      "source_sha256": "6b18071f601a0f84a4b4fc7cdfe2b3ef9b321ee238afa50940bbb753c0d6f8bd",
+      "rows": 4000,
+      "columns": 51,
+      "sha256": "e64831977b7c72384a12890cc747527fe588cc5dd18675c8fa2b995ad9d194d5"
+    },
+    {
+      "file": "outputs/benchmark/records/walker_w2/smc_circle.npz",
+      "source": "artifacts/evaluation/article_scale4_four_controllers/benchmark/data/walker_w2/smc_circle.csv",
+      "source_sha256": "66487f89d32e00f55d86b7ceefc3278b8a8e15d9d1ca2f912dfd100830bda975",
+      "rows": 4000,
+      "columns": 51,
+      "sha256": "409eb17475edc34050074a4556ed9834dbe9bf55e74b0143f6b939b817e85ecf"
+    },
+    {
+      "file": "outputs/benchmark/records/walker_w3/ppo_figure_eight_depth.npz",
+      "source": "artifacts/evaluation/article_scale4_four_controllers/benchmark/data/walker_w3/ppo_figure_eight_depth.csv",
+      "source_sha256": "a5bec331b7a015989fdb41b4bf66bab4d7a7b3e3dc7438f49bef401596a18cd0",
+      "rows": 4000,
+      "columns": 51,
+      "sha256": "c6774b51de5ec21612fa9571f17836099299cdc4b3af777a321a7bebd9ffe2b1"
+    },
+    {
+      "file": "outputs/benchmark/records/walker_w3/nmpc_figure_eight_depth.npz",
+      "source": "artifacts/evaluation/article_scale4_four_controllers/benchmark/data/walker_w3/nmpc_figure_eight_depth.csv",
+      "source_sha256": "5a4848c61e142fe4d616e6558966adfe14ac44781ae7dd8a1e954d2f8e182b07",
+      "rows": 4000,
+      "columns": 51,
+      "sha256": "9755eed05dd7b197796fc75b56fd341796cc7697da40e71d4b5dc552d2d8013a"
+    },
+    {
+      "file": "outputs/benchmark/records/walker_w3/pid_figure_eight_depth.npz",
+      "source": "artifacts/evaluation/article_scale4_four_controllers/benchmark/data/walker_w3/pid_figure_eight_depth.csv",
+      "source_sha256": "a2538e5d6fb40a9887c00b72edf4dca7fd254bca4342e34940a6a01ece2ab236",
+      "rows": 4000,
+      "columns": 51,
+      "sha256": "90d62e05b95f32b9c3862c2b5a2d8b43fbccd45ce89faa82b56bc310bf084452"
+    },
+    {
+      "file": "outputs/benchmark/records/walker_w3/smc_figure_eight_depth.npz",
+      "source": "artifacts/evaluation/article_scale4_four_controllers/benchmark/data/walker_w3/smc_figure_eight_depth.csv",
+      "source_sha256": "402de2c7bf858a930322505165143a25ddf14c66c065496a552721a6330e9f1f",
+      "rows": 4000,
+      "columns": 51,
+      "sha256": "d8395b2d5bffeba7a3cecce4fb245d62609a4fe5c300130fb52a2e674ef5f33f"
+    },
+    {
+      "file": "outputs/benchmark/records/walker_w3/ppo_square.npz",
+      "source": "artifacts/evaluation/article_scale4_four_controllers/benchmark/data/walker_w3/ppo_square.csv",
+      "source_sha256": "bf9d24b1a5f83119825ffc17a509014563775110ff3e9e8b460b8034735bcef8",
+      "rows": 4000,
+      "columns": 51,
+      "sha256": "4006618a875cbab3a6afba152831fd5cb5661752a5a983132e53e8b67ddb8240"
+    },
+    {
+      "file": "outputs/benchmark/records/walker_w3/nmpc_square.npz",
+      "source": "artifacts/evaluation/article_scale4_four_controllers/benchmark/data/walker_w3/nmpc_square.csv",
+      "source_sha256": "8b2a46ebbadd8676e83ab2ea5ad432cfcd189fba7ef8b7bdf692ec3d73d9ffb1",
+      "rows": 4000,
+      "columns": 51,
+      "sha256": "dca865cbba55da9f7a014b90479665a352819c92bf46dc9ca742740ffdb432ae"
+    },
+    {
+      "file": "outputs/benchmark/records/walker_w3/pid_square.npz",
+      "source": "artifacts/evaluation/article_scale4_four_controllers/benchmark/data/walker_w3/pid_square.csv",
+      "source_sha256": "ab26b6f300b8719b05a75dc82e860219b3f836376c918f14b4578a29d2345ec5",
+      "rows": 4000,
+      "columns": 51,
+      "sha256": "2c4f965952fe474bfa86c7c8fc0db6e23b70d5dd678580d2891809c62e617a47"
+    },
+    {
+      "file": "outputs/benchmark/records/walker_w3/smc_square.npz",
+      "source": "artifacts/evaluation/article_scale4_four_controllers/benchmark/data/walker_w3/smc_square.csv",
+      "source_sha256": "9daf3ececccae258f4ad67fdf6e959249c04062e84529d90ce636d72a2c8abd2",
+      "rows": 4000,
+      "columns": 51,
+      "sha256": "f0cc934a5336131dbdec80e4bbd5b7900c82a51c0ebf432e3a803378511ba058"
+    },
+    {
+      "file": "outputs/benchmark/records/walker_w3/ppo_circle.npz",
+      "source": "artifacts/evaluation/article_scale4_four_controllers/benchmark/data/walker_w3/ppo_circle.csv",
+      "source_sha256": "a32e5f91bed85b5c8a3b9031e400a8817fa8b07113a90c7755b716e52a25add5",
+      "rows": 4000,
+      "columns": 51,
+      "sha256": "98c9a1115cf67e146407cf5e78a439c456041bbb5fa534b2ccb2d4ad202d4426"
+    },
+    {
+      "file": "outputs/benchmark/records/walker_w3/nmpc_circle.npz",
+      "source": "artifacts/evaluation/article_scale4_four_controllers/benchmark/data/walker_w3/nmpc_circle.csv",
+      "source_sha256": "30b40ac13cf26fe4773206b77e5516c74559ab5e8c0da88da931facf829fe970",
+      "rows": 4000,
+      "columns": 51,
+      "sha256": "38afe9e291be882153f906fe0b6d443cd365cb8dfa652502751f8bbfeb3b1cdc"
+    },
+    {
+      "file": "outputs/benchmark/records/walker_w3/pid_circle.npz",
+      "source": "artifacts/evaluation/article_scale4_four_controllers/benchmark/data/walker_w3/pid_circle.csv",
+      "source_sha256": "33a43e1cfdad97bb8447d3fba076a8ed6eb84e2c12bd37718a85372449a8e57f",
+      "rows": 4000,
+      "columns": 51,
+      "sha256": "e4d364d7035324d5020ce0b151055e2857688b2c926107148999f24b2e149337"
+    },
+    {
+      "file": "outputs/benchmark/records/walker_w3/smc_circle.npz",
+      "source": "artifacts/evaluation/article_scale4_four_controllers/benchmark/data/walker_w3/smc_circle.csv",
+      "source_sha256": "f9fc5ffead3373c64e3a4bf6f9062b1478c7f61d106a3d01231ec7398f7b623f",
+      "rows": 4000,
+      "columns": 51,
+      "sha256": "2ecdb28f4f5b502ecf2e0af03144b5e68ad72fa9d9ea6eeac86fd664b77d5379"
+    },
+    {
+      "file": "outputs/wave-seeds/records/walker_w2/ppo_figure_eight_depth.npz",
+      "source": "artifacts/evaluation/article_current_ppo_wave_seeds/benchmark/data/walker_w2/ppo_figure_eight_depth.csv",
+      "source_sha256": "7b0ff441e6e7b3e84ee71fb510297e25621703bac91c980ce84d93dfcd78deed",
+      "rows": 80000,
+      "columns": 51,
+      "sha256": "1b52fd11a5eb5240014431832e8a827383b96c74ee0b7d42debb6340783f9396"
+    },
+    {
+      "file": "outputs/wave-seeds/records/walker_w2/ppo_square.npz",
+      "source": "artifacts/evaluation/article_current_ppo_wave_seeds/benchmark/data/walker_w2/ppo_square.csv",
+      "source_sha256": "c7a119b7db20b7462b69c4e7f29bf4984ec2e8f550c4ca4f62f88ab7cd204b93",
+      "rows": 80000,
+      "columns": 51,
+      "sha256": "ffcc474562feaaf637e309c4e0a7a194d4b786116ece50087eb777ad046993fa"
+    },
+    {
+      "file": "outputs/wave-seeds/records/walker_w2/ppo_circle.npz",
+      "source": "artifacts/evaluation/article_current_ppo_wave_seeds/benchmark/data/walker_w2/ppo_circle.csv",
+      "source_sha256": "4763af643e35780a10f824ab8832cfd62abb8cadfb76dda900d8325d723889ae",
+      "rows": 80000,
+      "columns": 51,
+      "sha256": "2d692a9eec88acf0d4fda2621686d9488e6c34a41a18a7cd0a3c4d4c4e4fa2ed"
+    },
+    {
+      "file": "outputs/scale-study/scale_1/walker_w1/ppo_circle.npz",
+      "source": "artifacts/evaluation/trajectory_scale_exploration/scale_1/data/walker_w1/ppo_circle.csv",
+      "source_sha256": "fe1b3e8b021f7bd6703e30e1cf7e9abe6ea8dd71bebb755e7349a188611e9343",
+      "rows": 1000,
+      "columns": 51,
+      "sha256": "e802405247379d5576d9de8c8575c509d8dbc738cf7f9651d20293613b529d22"
+    },
+    {
+      "file": "outputs/scale-study/scale_1/walker_w1/ppo_figure_eight_depth.npz",
+      "source": "artifacts/evaluation/trajectory_scale_exploration/scale_1/data/walker_w1/ppo_figure_eight_depth.csv",
+      "source_sha256": "4677685b5aefb96ed752845c8016aa13a0fd1572cc10fbbc4aed4abc01dca55e",
+      "rows": 1000,
+      "columns": 51,
+      "sha256": "1dbf2cae4df3934e06078a9e3b8fab20a538cf6b7480e9d8cd35b3f918fc831a"
+    },
+    {
+      "file": "outputs/scale-study/scale_1/walker_w1/ppo_square.npz",
+      "source": "artifacts/evaluation/trajectory_scale_exploration/scale_1/data/walker_w1/ppo_square.csv",
+      "source_sha256": "00e395ebd9ada6ead65300ff056c9837e52c460b7b87eee94399297f3d4db3ee",
+      "rows": 1000,
+      "columns": 51,
+      "sha256": "a77f3231d1390b599ed2598f58cb6830ba569dc2e280bc71c236aaf2396cc700"
+    },
+    {
+      "file": "outputs/scale-study/scale_2/walker_w1/ppo_circle.npz",
+      "source": "artifacts/evaluation/trajectory_scale_exploration/scale_2/data/walker_w1/ppo_circle.csv",
+      "source_sha256": "1ce8473a2701e886045f97d18a615e9d79efd37d5a1490b940ca1c7669c9b308",
+      "rows": 2000,
+      "columns": 51,
+      "sha256": "278ccf07df63d3fd395ad3116b82da220b22314300b604ad044e0132310f19ff"
+    },
+    {
+      "file": "outputs/scale-study/scale_2/walker_w1/ppo_figure_eight_depth.npz",
+      "source": "artifacts/evaluation/trajectory_scale_exploration/scale_2/data/walker_w1/ppo_figure_eight_depth.csv",
+      "source_sha256": "24b6a6754def7132ccd975cafb351f2d9aa877d46e2f775e6af4ea9b7a1fb60a",
+      "rows": 2000,
+      "columns": 51,
+      "sha256": "f82560bf802f5e0f3df0e818c88f4cd9b152b96a57d7791ca5eaf17d5151410a"
+    },
+    {
+      "file": "outputs/scale-study/scale_2/walker_w1/ppo_square.npz",
+      "source": "artifacts/evaluation/trajectory_scale_exploration/scale_2/data/walker_w1/ppo_square.csv",
+      "source_sha256": "aef96c29015296b1e36ec55fa0629beff8603f46e4b4d67848a5297065e0c227",
+      "rows": 2000,
+      "columns": 51,
+      "sha256": "e2c1ad4dd415ec4734665e31a0410fec769b8d66b028c5b55c105612d37f5d76"
+    },
+    {
+      "file": "outputs/scale-study/scale_4/walker_w1/ppo_circle.npz",
+      "source": "artifacts/evaluation/trajectory_scale_exploration/scale_4/data/walker_w1/ppo_circle.csv",
+      "source_sha256": "0e24b4021faf16f25488861b96c5dd6da436241f13132ada5829b3070c627943",
+      "rows": 4000,
+      "columns": 51,
+      "sha256": "1586345ab9b124ac16b199feb64cad14acc9587b047943051d66ae6f69deab28"
+    },
+    {
+      "file": "outputs/scale-study/scale_4/walker_w1/ppo_figure_eight_depth.npz",
+      "source": "artifacts/evaluation/trajectory_scale_exploration/scale_4/data/walker_w1/ppo_figure_eight_depth.csv",
+      "source_sha256": "b6141e8a6cf36283912a1cde8c678c9215af68330d2f585a7792e881b6ea9961",
+      "rows": 4000,
+      "columns": 51,
+      "sha256": "98ba431f05d61d21002bca578945cac85d29bcd7bf677fd79b9da5d2c0b04b58"
+    },
+    {
+      "file": "outputs/scale-study/scale_4/walker_w1/ppo_square.npz",
+      "source": "artifacts/evaluation/trajectory_scale_exploration/scale_4/data/walker_w1/ppo_square.csv",
+      "source_sha256": "1f0e5b07ab350f22fb374284c3c0407184fd05f4be6ed956ad661bea9a06fa35",
+      "rows": 4000,
+      "columns": 51,
+      "sha256": "b0d553f811eefd2baa5f9bca76dc8da37f97a12b5402827f0cb424676274e064"
+    },
+    {
+      "file": "outputs/scale-study/scale_1/walker_w1/nmpc_circle.npz",
+      "source": "artifacts/evaluation/trajectory_scale_controllers/scale_1/data/walker_w1/nmpc_circle.csv",
+      "source_sha256": "3fe1b6aa5379cc55cb928faa29703a7e7c9d75ac93d71526ef8dd8617bd24b72",
+      "rows": 1000,
+      "columns": 51,
+      "sha256": "2deb49d42a5323fb6ed80c499178925a37f0fc6a375433787f495e9a622ac101"
+    },
+    {
+      "file": "outputs/scale-study/scale_1/walker_w1/nmpc_figure_eight_depth.npz",
+      "source": "artifacts/evaluation/trajectory_scale_controllers/scale_1/data/walker_w1/nmpc_figure_eight_depth.csv",
+      "source_sha256": "1878d9d7c7f38ce003d569b912c3bc69e91e4642b846287f664fab455e4df379",
+      "rows": 1000,
+      "columns": 51,
+      "sha256": "5e7f54d6af38cc2ee48f45692934fc1a364d48beb1e4304c9e5e199fb4acbadd"
+    },
+    {
+      "file": "outputs/scale-study/scale_1/walker_w1/nmpc_square.npz",
+      "source": "artifacts/evaluation/trajectory_scale_controllers/scale_1/data/walker_w1/nmpc_square.csv",
+      "source_sha256": "761563eaab787e27cf2767f86ed9ff279c14a92776e3d61779e3a31a99a72b6a",
+      "rows": 1000,
+      "columns": 51,
+      "sha256": "a3cf2751399c221b789df7019f9ac1323307eb5eec0db112c6c16f1f67b809ef"
+    },
+    {
+      "file": "outputs/scale-study/scale_1/walker_w1/pid_circle.npz",
+      "source": "artifacts/evaluation/trajectory_scale_controllers/scale_1/data/walker_w1/pid_circle.csv",
+      "source_sha256": "58c4f8f2076529155cb66eb07488acdfc3009e05aeedb01fe36a10a20ac99080",
+      "rows": 1000,
+      "columns": 51,
+      "sha256": "68b0622ea36204b022b44ca7c6baf046c08ced71ffb53bac65b63d03ef84416d"
+    },
+    {
+      "file": "outputs/scale-study/scale_1/walker_w1/pid_figure_eight_depth.npz",
+      "source": "artifacts/evaluation/trajectory_scale_controllers/scale_1/data/walker_w1/pid_figure_eight_depth.csv",
+      "source_sha256": "9ac258ac41e86e02cf9e31dafefd099ea9782e6169b57f3fbf48697350fd1f7b",
+      "rows": 1000,
+      "columns": 51,
+      "sha256": "138c69e73e977881d2dbf4b39726356cdb17483142a08a4f662563f478689b7f"
+    },
+    {
+      "file": "outputs/scale-study/scale_1/walker_w1/pid_square.npz",
+      "source": "artifacts/evaluation/trajectory_scale_controllers/scale_1/data/walker_w1/pid_square.csv",
+      "source_sha256": "ce24ec920bf19e76ecb8361a9b3341198522cec750bece5e38207b568e75bf8c",
+      "rows": 1000,
+      "columns": 51,
+      "sha256": "506b24b7ab8bfbc67d9f0557d17372df3dbf26f03883cd0b5defa65dbb782d91"
+    },
+    {
+      "file": "outputs/scale-study/scale_1/walker_w1/smc_circle.npz",
+      "source": "artifacts/evaluation/trajectory_scale_controllers/scale_1/data/walker_w1/smc_circle.csv",
+      "source_sha256": "73b61018c4da1a1fbe8b54b74fbb716f517a6e2f6ad17c4cbb2a5b5b32c19c47",
+      "rows": 1000,
+      "columns": 51,
+      "sha256": "ba2fea3455b1240744006d5d37b7b0646cc23d94ccbe5ec7ad8f495d778a9663"
+    },
+    {
+      "file": "outputs/scale-study/scale_1/walker_w1/smc_figure_eight_depth.npz",
+      "source": "artifacts/evaluation/trajectory_scale_controllers/scale_1/data/walker_w1/smc_figure_eight_depth.csv",
+      "source_sha256": "0c9db69b64ef33316257bf2c62056d85727db231f13c7a91cd5985953f832fb2",
+      "rows": 1000,
+      "columns": 51,
+      "sha256": "6de9a3c1aaefcde8c1e63af3f6894ed09172b711c6c05b61054cf5b9f64f8de9"
+    },
+    {
+      "file": "outputs/scale-study/scale_1/walker_w1/smc_square.npz",
+      "source": "artifacts/evaluation/trajectory_scale_controllers/scale_1/data/walker_w1/smc_square.csv",
+      "source_sha256": "538b5f6bb636187d631f3b334a3fa105b5b28b0cfb0a06d13e200df45529ebb8",
+      "rows": 1000,
+      "columns": 51,
+      "sha256": "74e261ccfdb8094540a62b0cb9516225c66cefbb14089fd79c38ecc6b8864017"
+    },
+    {
+      "file": "outputs/scale-study/scale_2/walker_w1/nmpc_circle.npz",
+      "source": "artifacts/evaluation/trajectory_scale_controllers/scale_2/data/walker_w1/nmpc_circle.csv",
+      "source_sha256": "eb7490ff9748b17ab13ec9ab86d177b973407826bd08b33baef0e90039f15344",
+      "rows": 2000,
+      "columns": 51,
+      "sha256": "cb38eab3120d030f6e757d38134480e82b1ad029e975fe27427070315e312abb"
+    },
+    {
+      "file": "outputs/scale-study/scale_2/walker_w1/nmpc_figure_eight_depth.npz",
+      "source": "artifacts/evaluation/trajectory_scale_controllers/scale_2/data/walker_w1/nmpc_figure_eight_depth.csv",
+      "source_sha256": "7559e8104187c85e6a46f1a14464f657e075ceaa976ea0893c6e9e8da4487416",
+      "rows": 2000,
+      "columns": 51,
+      "sha256": "57ed614b8f30ddf9cfc2a5a622d8758b7fc94287c8886804f158dbe190ca2cdf"
+    },
+    {
+      "file": "outputs/scale-study/scale_2/walker_w1/nmpc_square.npz",
+      "source": "artifacts/evaluation/trajectory_scale_controllers/scale_2/data/walker_w1/nmpc_square.csv",
+      "source_sha256": "ed519d80cf1d36308620d50250ddb9681b92c3fb7d4b0c0d22fef5882b16960d",
+      "rows": 2000,
+      "columns": 51,
+      "sha256": "2caa4301625980892c1fd6071dbeefaaa09eaa1ed69b87759e5838317904cf6b"
+    },
+    {
+      "file": "outputs/scale-study/scale_2/walker_w1/pid_circle.npz",
+      "source": "artifacts/evaluation/trajectory_scale_controllers/scale_2/data/walker_w1/pid_circle.csv",
+      "source_sha256": "3e3b92ef7a5fe2a683a2666f08412aff52762c1eccb7cdff24ab629b58eba383",
+      "rows": 2000,
+      "columns": 51,
+      "sha256": "6624376fbf904156c9934eadffe267ab2c22a08a44b8ec8ec7829729923b10aa"
+    },
+    {
+      "file": "outputs/scale-study/scale_2/walker_w1/pid_figure_eight_depth.npz",
+      "source": "artifacts/evaluation/trajectory_scale_controllers/scale_2/data/walker_w1/pid_figure_eight_depth.csv",
+      "source_sha256": "b7261b70e8e9cfbb10ee86b813429081302653a5b0f16c1f7e72294d473703d3",
+      "rows": 2000,
+      "columns": 51,
+      "sha256": "152fe4f5be28017722f49738a20fad34c2be0b3bf3764df3b71c89e18f7553f7"
+    },
+    {
+      "file": "outputs/scale-study/scale_2/walker_w1/pid_square.npz",
+      "source": "artifacts/evaluation/trajectory_scale_controllers/scale_2/data/walker_w1/pid_square.csv",
+      "source_sha256": "694d8b388653f0388c2e81c197fa3d1a31999b20dbd131c6518f525c0765ebd9",
+      "rows": 2000,
+      "columns": 51,
+      "sha256": "19aca1ab89b6e782c166809d066f4b9a89c0ba8d85dfd7ef90dfd1e0fa79ee7b"
+    },
+    {
+      "file": "outputs/scale-study/scale_2/walker_w1/smc_circle.npz",
+      "source": "artifacts/evaluation/trajectory_scale_controllers/scale_2/data/walker_w1/smc_circle.csv",
+      "source_sha256": "ba4679bb34dbc567e8e71dc028ae72efc4b0fbe7618e653647a36abffbaee738",
+      "rows": 2000,
+      "columns": 51,
+      "sha256": "23adab6a279b6f0f61cc80ff8d84456af84d7f7949d022bbf4be3f08c3bffef3"
+    },
+    {
+      "file": "outputs/scale-study/scale_2/walker_w1/smc_figure_eight_depth.npz",
+      "source": "artifacts/evaluation/trajectory_scale_controllers/scale_2/data/walker_w1/smc_figure_eight_depth.csv",
+      "source_sha256": "546acc5e0ee9ea3ae1b210174ea011c1644e64c7c1fa32c2763b0659fb8ac856",
+      "rows": 2000,
+      "columns": 51,
+      "sha256": "84a07a4480796e1ab966d85832454be6174a79a1ef6a37906df2588f178bcc0c"
+    },
+    {
+      "file": "outputs/scale-study/scale_2/walker_w1/smc_square.npz",
+      "source": "artifacts/evaluation/trajectory_scale_controllers/scale_2/data/walker_w1/smc_square.csv",
+      "source_sha256": "a1cfd9cee688380666db578d8b3fdbc7f694cbc5c59fe82f3db167769a2405c1",
+      "rows": 2000,
+      "columns": 51,
+      "sha256": "a15f7786f01b7debde23943ef5274c075474513f3e20e3ffa87b064a009e53dc"
+    },
+    {
+      "file": "outputs/scale-study/scale_4/walker_w1/nmpc_circle.npz",
+      "source": "artifacts/evaluation/trajectory_scale_controllers/scale_4/data/walker_w1/nmpc_circle.csv",
+      "source_sha256": "c222362716bb548c402d2f1b83007f7fe22b8ce8c8633cc67a974a467e6b3cdd",
+      "rows": 4000,
+      "columns": 51,
+      "sha256": "e79c1469d17eb28553babd0c78b9bd6a02c18d7a5e5a87754082dcf6406b7d71"
+    },
+    {
+      "file": "outputs/scale-study/scale_4/walker_w1/nmpc_figure_eight_depth.npz",
+      "source": "artifacts/evaluation/trajectory_scale_controllers/scale_4/data/walker_w1/nmpc_figure_eight_depth.csv",
+      "source_sha256": "62fd929756432fe41428d3636c7947bd6ad3c9ae1523baee53f817cbf5acc5e5",
+      "rows": 4000,
+      "columns": 51,
+      "sha256": "8de43ac5024e8c94b1bb647a24174cf0a505243efbf3dc94cc0f5eec5484f3a7"
+    },
+    {
+      "file": "outputs/scale-study/scale_4/walker_w1/nmpc_square.npz",
+      "source": "artifacts/evaluation/trajectory_scale_controllers/scale_4/data/walker_w1/nmpc_square.csv",
+      "source_sha256": "91c72cd3980c03c3df388c63df4f18cb69bf3420316130e5660a6f1f66ec5e84",
+      "rows": 4000,
+      "columns": 51,
+      "sha256": "da564f0428cafe6addf0491f8d03dbba0ca8270e907188bcf7c2a5cea9acc1fe"
+    },
+    {
+      "file": "outputs/scale-study/scale_4/walker_w1/pid_circle.npz",
+      "source": "artifacts/evaluation/trajectory_scale_controllers/scale_4/data/walker_w1/pid_circle.csv",
+      "source_sha256": "219bc2a05c8a4074187f63dc6cfacef6bb8171d304bf3c138859582988a47a31",
+      "rows": 4000,
+      "columns": 51,
+      "sha256": "94f2f9a98caa3ebc6d78a0b34d9dd518a5141efb8951aaa765fdb84cb4ba8f5e"
+    },
+    {
+      "file": "outputs/scale-study/scale_4/walker_w1/pid_figure_eight_depth.npz",
+      "source": "artifacts/evaluation/trajectory_scale_controllers/scale_4/data/walker_w1/pid_figure_eight_depth.csv",
+      "source_sha256": "3468ac4ce5a33d3060a74ed489610da0387c6f407777c2b3dbd41565fd3ca94c",
+      "rows": 4000,
+      "columns": 51,
+      "sha256": "96747f0b16b68f546169bc75acd0122e647ec648a9d6a9fc540db1d4d96c96f8"
+    },
+    {
+      "file": "outputs/scale-study/scale_4/walker_w1/pid_square.npz",
+      "source": "artifacts/evaluation/trajectory_scale_controllers/scale_4/data/walker_w1/pid_square.csv",
+      "source_sha256": "3d263f54ecac4423d11b04c0ebfb57a7cb875c06394fa8a7a939b42b6bd23f22",
+      "rows": 4000,
+      "columns": 51,
+      "sha256": "c1fe9a8b5979237d73f1ec66c385f3dc136f296e8447b645cc0382aa8bd63d5f"
+    },
+    {
+      "file": "outputs/scale-study/scale_4/walker_w1/smc_circle.npz",
+      "source": "artifacts/evaluation/trajectory_scale_controllers/scale_4/data/walker_w1/smc_circle.csv",
+      "source_sha256": "00227cb619d61254c741f0207f4e4711eeee042e8306b81a7ab6782d15a58c7a",
+      "rows": 4000,
+      "columns": 51,
+      "sha256": "7f096d60467aefcd516a1e0ce042d3d978934dfa7c9e119d2dab10a9d5b5f476"
+    },
+    {
+      "file": "outputs/scale-study/scale_4/walker_w1/smc_figure_eight_depth.npz",
+      "source": "artifacts/evaluation/trajectory_scale_controllers/scale_4/data/walker_w1/smc_figure_eight_depth.csv",
+      "source_sha256": "d73fa1170138ad435bff087faacda451526c4fc77728c1ed3d22c13ed52acac2",
+      "rows": 4000,
+      "columns": 51,
+      "sha256": "717d3db190ecc7a576289618c35b267aee4d0e47accfd160994a56683d37506a"
+    },
+    {
+      "file": "outputs/scale-study/scale_4/walker_w1/smc_square.npz",
+      "source": "artifacts/evaluation/trajectory_scale_controllers/scale_4/data/walker_w1/smc_square.csv",
+      "source_sha256": "9de4142a0edbc2ea1583f66d55543fa938228710683b2ffd41a028eda9892754",
+      "rows": 4000,
+      "columns": 51,
+      "sha256": "68986fb16793a4c9867211feaa5e11013805211131e7e80d1f7e41f43fb087a3"
+    },
+    {
+      "file": "outputs/scale-study/metrics.npz",
+      "source": "artifacts/evaluation/trajectory_scale_controllers/metrics.csv",
+      "source_sha256": "d23180b091be564e6658e0d0336fec9aeca87b81b5bb0239120738160b7743fb",
+      "rows": 36,
+      "columns": 8,
+      "sha256": "0a8c3f35644e6eae44db16c759b9fecad98bdb874bb11e3833851e752bb40fe1"
+    },
+    {
+      "file": "outputs/benchmark/tables/article/pareto_per_trajectory.npz",
+      "source": "article-tables/wave_article_scale4_all/article/pareto_per_trajectory.csv",
+      "source_sha256": "98d4672144fbda9e9c2f21566650d58f9524e4220f786277611a8dbe00d62e9b",
+      "rows": 36,
+      "columns": 6,
+      "sha256": "1f1dbec8f3be29793714caf9cb5b34fd11a5642e2c078947cbb05e56f004ccaf"
+    },
+    {
+      "file": "outputs/benchmark/tables/article/pareto_summary.npz",
+      "source": "article-tables/wave_article_scale4_all/article/pareto_summary.csv",
+      "source_sha256": "0a133a5574e25c5262581ef19986790088406184b7e0b1c06f06be9e1813f23b",
+      "rows": 4,
+      "columns": 6,
+      "sha256": "e98fbc8472ffb7d9493ee14baab8ca35cca9dd1f4bd6014add55e8502f657a0b"
+    },
+    {
+      "file": "outputs/benchmark/tables/article/pareto_summary_by_scenario.npz",
+      "source": "article-tables/wave_article_scale4_all/article/pareto_summary_by_scenario.csv",
+      "source_sha256": "4bb2015dbd58f1e96a4576894eb4cfd3f383364112696bd307beaea5c89c9c4e",
+      "rows": 12,
+      "columns": 6,
+      "sha256": "dc5b3316d8be6200cbd5442eebe4a283d51c679a838450767363f9957edc2e49"
+    },
+    {
+      "file": "outputs/benchmark/tables/article/rmse_per_trajectory.npz",
+      "source": "article-tables/wave_article_scale4_all/article/rmse_per_trajectory.csv",
+      "source_sha256": "f2901c9d932ca8e441f4505e0712e88a30b705cfe94e4859270c231931e12d59",
+      "rows": 36,
+      "columns": 5,
+      "sha256": "69ad55f1c730be4f8ed3b40554bee73ac4f35ffaa76337e8b3520e332e560c39"
+    },
+    {
+      "file": "outputs/benchmark/tables/article/yaw_error_mean_std.npz",
+      "source": "article-tables/wave_article_scale4_all/article/yaw_error_mean_std.csv",
+      "source_sha256": "8f539dca8e0eceb1bff8ee28d9c0fb16940dd2cc0e7ad1418b4194c4d06586d8",
+      "rows": 16000,
+      "columns": 5,
+      "sha256": "5ce42dd59126869066300fef1b40895126be1d1abe484e77049983006410c4b5"
+    },
+    {
+      "file": "outputs/benchmark/tables/main_w1/yaw_error_mean_std.npz",
+      "source": "article-tables/wave_article_scale4_all/main_w1/yaw_error_mean_std.csv",
+      "source_sha256": "eb6dc7527b5ed3d26b0ea5fa454a9cbf4aa2e18a1b5a8c3d357abd9ae5713f3e",
+      "rows": 16000,
+      "columns": 5,
+      "sha256": "576c8a60c6234d8573efde0d70ddadb0cb0a4e54bb40aa3caea169bdcdeb34d0"
+    },
+    {
+      "file": "outputs/benchmark/tables/path_distance_timeseries.npz",
+      "source": "article-tables/wave_article_scale4_all/path_distance_timeseries.csv",
+      "source_sha256": "9ccd90b6d5c986a5fbed5976d58967dfd658d702c1ea8980e4e4d27fce54c569",
+      "rows": 144000,
+      "columns": 6,
+      "sha256": "a2df65459f86c3c9113d620735dd5b45df262cfd58cbf942631a67f6a7367703"
+    },
+    {
+      "file": "outputs/benchmark/tables/pooled_summary.npz",
+      "source": "article-tables/wave_article_scale4_all/pooled_summary.csv",
+      "source_sha256": "aa244b62d8f2f8db5d3e58ae6697ada121d18f9a4108e1f10a279556c956ffed",
+      "rows": 4,
+      "columns": 5,
+      "sha256": "a0c9e396fcdb512c8457d50a157f4de83e8f4b190ef17a2d3ee775a3761942da"
+    },
+    {
+      "file": "outputs/benchmark/tables/relative_tracking_metrics.npz",
+      "source": "article-tables/wave_article_scale4_all/relative_tracking_metrics.csv",
+      "source_sha256": "76cbf6d104380cc6014ed127aac06ef3db1fd39d667f895146c99a8f898bc0ee",
+      "rows": 36,
+      "columns": 14,
+      "sha256": "97085f8533353701f8e63848ba2dce174be035e3e4d76915732fe9db19d6b40d"
+    },
+    {
+      "file": "outputs/benchmark/tables/run_metrics.npz",
+      "source": "article-tables/wave_article_scale4_all/run_metrics.csv",
+      "source_sha256": "7a7701092b3db2e1e47d86cf7c9ba8e84599a092151a83691f9b717177109277",
+      "rows": 36,
+      "columns": 11,
+      "sha256": "0829a3d3ffcb731952016890220a563c3d7e18d988e388c3e2565f2a80b56144"
+    },
+    {
+      "file": "outputs/benchmark/tables/sea_summary.npz",
+      "source": "article-tables/wave_article_scale4_all/sea_summary.csv",
+      "source_sha256": "1798af13325d4fda87a1fa658c8f7d16ec6301b2ce3524f2637b2bad2591edf0",
+      "rows": 14,
+      "columns": 10,
+      "sha256": "63eecf27581bea0ac842b6a8b32e6083a2ee6325bb2dd35bf8eb389a737d550a"
+    },
+    {
+      "file": "outputs/benchmark/tables/time_within_tolerance.npz",
+      "source": "article-tables/wave_article_scale4_all/time_within_tolerance.csv",
+      "source_sha256": "fee1a1033e7dfb46db4053aedd8e8890c6ebf72fa3a0b70d255825316d9f94f5",
+      "rows": 36,
+      "columns": 9,
+      "sha256": "82b3b8ddb6224b1f668fcbc77ef67ef971d26ea4b9909b44b57b3ecac053378e"
+    },
+    {
+      "file": "outputs/benchmark/tables/tolerance_summary.npz",
+      "source": "article-tables/wave_article_scale4_all/tolerance_summary.csv",
+      "source_sha256": "8ad02753361b0843f189935a606b3225a5861a57fc71e217d03b220786728c69",
+      "rows": 12,
+      "columns": 4,
+      "sha256": "f1a0ead700e677fbe36706ec7aac8672df2e85b34afbabfe1c0d5c5f6865c7bd"
+    },
+    {
+      "file": "outputs/benchmark/tables/tracking_computation_summary.npz",
+      "source": "article-tables/wave_article_scale4_all/tracking_computation_summary.csv",
+      "source_sha256": "3682653f90833c87c59ce6be393bfe22d76f33b59bb16420bf3609d321c6fdde",
+      "rows": 4,
+      "columns": 6,
+      "sha256": "4cbc10b40f3c9ff1a9befb4586dbd3134b45245b14a94a9c22d21b0ead3d9bbf"
+    },
+    {
+      "file": "outputs/wave-seeds/tables/per_seed_metrics.npz",
+      "source": "article-tables/training_seed_validation_current/per_seed_metrics.csv",
+      "source_sha256": "34008aa440c04621a8ddca4d7f6d1d161aa4b4649411ad2264ed46a52aa5d10e",
+      "rows": 60,
+      "columns": 5,
+      "sha256": "321463b8a3721d90a96ee83048da4f56eb7be840841609fbb1c1107a8fe57286"
+    },
+    {
+      "file": "outputs/wave-seeds/tables/seed_summary.npz",
+      "source": "article-tables/training_seed_validation_current/seed_summary.csv",
+      "source_sha256": "e7f2482a45126ccce87a15362c7191a7bdc2dfe861222c1f7d6008b1c943de9d",
+      "rows": 5,
+      "columns": 13,
+      "sha256": "e85c532895107e77ee66d11f9e002392cd0b8f33a7e2faf79380f50454c3a31d"
+    },
+    {
+      "file": "outputs/training/tables/phases.npz",
+      "source": "article-tables/training/phases.csv",
+      "source_sha256": "51a1071c78897b7bdb79ccfe14669f9224b22fb21b731ad12f8ed3b267193440",
+      "rows": 16,
+      "columns": 8,
+      "sha256": "1e7e18c21a2d503072bf425e4a5ebdd57b9ef602dc781b4a85130e875a1c676f"
+    },
+    {
+      "file": "outputs/training/tables/training_metrics.npz",
+      "source": "article-tables/training/training_metrics.csv",
+      "source_sha256": "50bb10d4d57df298a44743096c8f48b5358bde1dd4ac43645f323000dd8c5b9f",
+      "rows": 65472,
+      "columns": 3,
+      "sha256": "3c2da5561af5ed07f1ab47fcc5ef4e2326c350861f5820447599103633abd16c"
+    },
+    {
+      "file": "outputs/training/tables/validation_batches.npz",
+      "source": "article-tables/training/validation_batches.csv",
+      "source_sha256": "a5d997ecbb877fa6efaa046a1f37bdbf789686282624bb2a778deb84b959e7ba",
+      "rows": 531,
+      "columns": 5,
+      "sha256": "a1fa569b37c9aed2592050ef283a72260f1dd42d67f5e2781a44e46f6f9858d0"
+    },
+    {
+      "file": "outputs/training/tables/validation_episodes.npz",
+      "source": "article-tables/training/validation_episodes.csv",
+      "source_sha256": "42401ad4c710fec1cc09a788d61cc09ee9a2479606eed2c01f389b1f6f7a802e",
+      "rows": 11952,
+      "columns": 13,
+      "sha256": "78c4fd80b5f32e827d748cebbd5ac1abcbe6c6639013201d2496e4f11d277eb2"
+    },
+    {
+      "file": "outputs/wave-model/tables/wave_components.npz",
+      "source": "article-tables/wave_model/wave_components.csv",
+      "source_sha256": "69cc95ee35007b1260485d1e2d47c337d388c33c125d82d67c2b8a7831679371",
+      "rows": 64,
+      "columns": 6,
+      "sha256": "2aa400abb433636a1d342c2611cc22ee555ec658a73ab1a6a522c08ed7971da0"
+    },
+    {
+      "file": "outputs/wave-model/tables/wave_timeseries.npz",
+      "source": "article-tables/wave_model/wave_timeseries.csv",
+      "source_sha256": "03649178ca96b4315b683c7301733a4e326cc777c1a0159a3eafbc2429b91fed",
+      "rows": 1000,
+      "columns": 20,
+      "sha256": "21bf43541b9d30088d3f4393dbe93c58a6e83c77a8c0999dd7f9f97c0febc1e8"
+    }
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "scenario": "walker_w1",
+  "seed": 42,
+  "dt_s": 0.1,
+  "duration_s": 99.9999999999986,
+  "window_s": [
+    40,
+    80
+  ],
+  "snapshot_s": 55.0,
+  "disturbance_model": {
+    "preset": "std",
+    "normalize_spectrum": true,
+    "finite_depth": true,
+    "body_frame": true,
+    "wave_filter": false,
+    "noise_filter": false
+  },
+  "jonswap_params": {
+    "Hs": 2.78,
+    "Tp": 7.1,
+    "gamma": 3.3,
+    "N": 64,
+    "wave_dir": [
+      1.0,
+      0.0
+    ],
+    "directional_spread_deg": 0.0,
+    "water_depth": 54.0,
+    "x_eval": 0.0,
+    "y_eval": 0.0,
+    "z_eval": -5.0,
+    "scale": 1.0,
+    "max_current": 1000000.0,
+    "alpha_wave": 0.02,
+    "noise_std": 0.0,
+    "alpha_noise": 0.3,
+    "alpha_js": 0.0081,
+    "enable_wave_force": true,
+    "wave_force_gain": [
+      35.0,
+      35.0,
+      50.0
+    ],
+    "wave_force_application_point": [
+      0.0,
+      0.0,
+      0.05
+    ],
+    "max_wave_force": 25.0,
+    "max_wave_moment": 8.0,
+    "seed": 42
+  },
+  "spectrum_m0_m2": 0.48302499999999976,
+  "Hs_from_discrete_spectrum_m": 2.7799999999999994,
+  "maximum_force_N": 25.000000000000004,
+  "maximum_moment_Nm": 1.2499997599388886,
+  "maximum_coupled_speed_mps": 0.9213990082079473,
+  "fixed_attitude_rpy_rad": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "note": "Fixed level attitude; pointwise histories use Dynamics._jonswap_disturbance. Spatial field is unscaled/unfiltered reconstruction, arrows autoscaled. No controller or trajectory simulated.",
+  "source_sha256": {
+    "artifacts/evaluation/walker_eight/baseline/config.resolved.yaml": "a9577688b7e7ed2d511a9ada1f8fb18f3f76f14b2b86438161c49b21ae9a24d3",
+    "bluerov2_gym/envs/core/dynamics.py": "9664312f21d349df1a89dc7aedc137afddec248298e06bc11e1a53d9ab256096",
+    "article/oceans2026/wave_figures.py": "b0e3427d2a551d194bbc3f8d93d57c5cfba7202a079ccd42128d28259e98c61f",
+    "reference_sources/plots_master_figures.m": "a0d992ec3c95df08c01d99864c15eb8f03583d93871bec83fdc318bceffd17f0"
+  },
+  "output_sha256": {
+    "fig01_jonswap_spectrum_peak.pdf": "792860ca29f23debd694012176528a2491d902a1d1a76aee597664acce1eb86a",
+    "fig01_jonswap_spectrum_peak.png": "cf4d24961b967d2d34defb059bc8d641d6115de4809d653d0b61c78415455c2f",
+    "fig02_wave_elevation_still_water.pdf": "cab68ed395de9a7fccef7fc146ad5a5ca1db160a8b79ac2c5c5c3a0ac5af815a",
+    "fig02_wave_elevation_still_water.png": "ce7b99c15261495c283923b2517b6f6ea72620105db54a78191ae67c19959ff9",
+    "fig03_directional_surface_still_plane.pdf": "f37f52ac55734597b74a2c20598ca914027026a6b0e5c0df1c364fa850028048",
+    "fig03_directional_surface_still_plane.png": "b2c6d636c4f7e4a4e14e1d224b8a29d930ade2e6503cda88de93fe967e9e897d",
+    "fig04_particle_velocity_components.pdf": "88592858eec6641f25cbea332f82e62e23e4f4923f9004272d93e6f7d2b2edda",
+    "fig04_particle_velocity_components.png": "ea2b827fcaf5c5485543483788c977c12c1721e45f3cc494b3a71385ce47dda5",
+    "fig05_particle_velocity_field_xz.pdf": "8c2d758a6787df82f2d7e7285e799a8cc4c1ed4179a51e277e6d298889f95809",
+    "fig05_particle_velocity_field_xz.png": "254061d585e0e619b1e16d143e25df1cfaf6f732c37939f80df0b0656d3306e3",
+    "fig06_wave_forces.pdf": "5ce95da56b273099e0ac85c89c97d363bd36b102da1b83963983547d011755f4",
+    "fig06_wave_forces.png": "90a41aa5a4eb8d10fb2cdb1aecb71c4805fdc731ef4573b3bf32cef557dbbb30",
+    "fig07a_chain_eta.pdf": "887de2ba5c37f5336dffe48dc3f1125afa64ab0ca7605b1a060c36370f382699",
+    "fig07a_chain_eta.png": "98c6b86fce34e3fc71940dc67671842ae61ce58e80f6a1553d54139585f74911",
+    "fig07b_chain_current_norm.pdf": "a3f4452c489d237ebd7a563fbd6704358a8d0d603246cd4b896e758a616eedf9",
+    "fig07b_chain_current_norm.png": "4a8f85c1a592be318b4c9f6bb9a4c6707db76eb7781f23cc8b1d343ac9ee86d1",
+    "fig07c_chain_force_norm.pdf": "38c94b96455915428593de1d24a575e8925b18a75571ddaf189c96c2548bced5",
+    "fig07c_chain_force_norm.png": "f9b075197affe4e1547109982adfae12bdb319694ee7eef3e51fc52908c55607",
+    "wave_timeseries.csv": "03649178ca96b4315b683c7301733a4e326cc777c1a0159a3eafbc2429b91fed",
+    "wave_components.csv": "69cc95ee35007b1260485d1e2d47c337d388c33c125d82d67c2b8a7831679371",
+    "spatial_field.npz": "6e1df6c4944fc416e0e052f099ec8269d9e1a3e412102f0cb3ae7a05e8454ae9"
+  }
+}
